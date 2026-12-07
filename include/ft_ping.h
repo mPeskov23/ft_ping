@@ -1,4 +1,6 @@
 #ifndef FT_PING_H
 # define FT_PING_H
 # include <stdio.h>
+# include <arpa/inet.h>
+# include <stdlib.h>
 #endif
