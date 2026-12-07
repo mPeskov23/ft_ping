@@ -7,10 +7,16 @@ int	main()
 	{
 		printf("Pton = %d\n", pton->s_addr);
 	}
-	printf("Testing endianes\n");
-	uint32_t network = htonl(pton->s_addr);
-	uint32_t host = ntohl(network);
-
-	printf("Host order: %u, network order: %u\n", host, network);
+	else{
+		printf("Pton gone wrong\n");
+		return (1);
+	}
+	struct sockaddr_in addr;
+	memset(&addr, 0, sizeof(struct sockaddr_in));
+	addr.sin_family = AF_INET;
+	addr.sin_port = htons(4242);
+	addr.sin_addr = *pton;
+	printf("Testing sockets\n");
+	printf("Port number in network order: %u, address = %u\n", addr.sin_port, addr.sin_addr.s_addr);
 	return (0);
 }
