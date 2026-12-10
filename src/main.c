@@ -1,22 +1,21 @@
 #include "ft_ping.h"
-int	main()
-{
-	printf("Going well\n");
-	struct in_addr	*pton = malloc(sizeof(struct in_addr));
-	if (inet_pton(AF_INET, "127.0.0.1", pton))
-	{
-		printf("Pton = %d\n", pton->s_addr);
-	}
-	else{
-		printf("Pton gone wrong\n");
-		return (1);
-	}
-	struct sockaddr_in addr;
-	memset(&addr, 0, sizeof(struct sockaddr_in));
-	addr.sin_family = AF_INET;
-	addr.sin_port = htons(4242);
-	addr.sin_addr = *pton;
-	printf("Testing sockets\n");
-	printf("Port number in network order: %u, address = %u\n", addr.sin_port, addr.sin_addr.s_addr);
-	return (0);
+int main(int argc, char **argv) {
+  if (argc != 2)
+    return 2;
+  printf("Going well\n");
+  struct addrinfo hints, *res;
+  char ipstr[INET_ADDRSTRLEN];
+  int status;
+  memset(&hints, 0, sizeof(hints));
+  hints.ai_family = AF_INET;
+  hints.ai_socktype = SOCK_STREAM;
+  if ((status = getaddrinfo(argv[1], NULL, &hints, &res)) != 0) {
+    fprintf(stderr, "getaddrinfo: %s\n", gai_strerror(status));
+    return (1);
+  }
+  struct sockaddr_in result;
+  result = *(struct sockaddr_in *)res->ai_addr;
+  inet_ntop(AF_INET, &result.sin_addr, ipstr, sizeof(ipstr));
+  printf("The ip for %s = %s\n", argv[1], ipstr);
+  return (0);
 }

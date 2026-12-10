@@ -1,9 +1,10 @@
 #ifndef FT_PING_H
-# define FT_PING_H
-# include <stdio.h>
-# include <arpa/inet.h>
-# include <stdlib.h>
-# include <sys/socket.h>
-# include <netinet/in.h>
-# include <string.h>
+#define FT_PING_H
+#include <arpa/inet.h>
+#include <netdb.h>
+#include <netinet/in.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
 #endif
