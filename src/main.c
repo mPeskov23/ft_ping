@@ -1,5 +1,6 @@
 #include "ft_ping.h"
 #include <netdb.h>
+#include <netinet/in.h>
 int main(int argc, char **argv) {
   if (argc != 2)
     return 2;
@@ -21,8 +22,9 @@ int main(int argc, char **argv) {
   freeaddrinfo(res);
   printf("Testing socket creation: \n");
   int sock_fd = socket(AF_INET, SOCK_RAW, IPPROTO_ICMP);
-  if (sock_fd < 0)
-    perror("Error in socket creation\n");
+  int ttl = 128;
+  if (setsockopt(sock_fd, IPPROTO_ICMP, IP_TTL, &ttl, sizeof(ttl)) < 0)
+    printf("Error in setsockopt\n");
   printf("The new socket has a descriptor %d\n", sock_fd);
   close(sock_fd);
   return (0);
