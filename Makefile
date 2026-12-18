@@ -6,7 +6,9 @@ INCLUDES    := -Iinclude
 SRCDIR      := src
 OBJDIR      := obj
 
-SRCS        := $(SRCDIR)/main.c
+SRCS        := $(SRCDIR)/main.c \
+	       $(SRCDIR)/ping.c \
+	       $(SRCDIR)/args.c
 OBJS        := $(SRCS:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 DEPS        := $(OBJS:.o=.d)
 

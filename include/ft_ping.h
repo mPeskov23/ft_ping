@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:55:19 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/12/18 11:08:01 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/12/18 12:00:48 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,14 @@ typedef struct s_icmp
 	short	protocol;
 	short	type;
 	long	checksum;
-	char	data[];
+	char	*data;
 }		t_icmp;
 
 typedef struct s_ping
 {
-	bool	verbose;
+	short	verbose;
 	uint8_t	ttl;
-	char	raw_addr[];
+	char	*raw_addr;
 }		t_ping;
 
 t_ping	create_ping_struct(void);

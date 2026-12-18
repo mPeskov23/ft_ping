@@ -6,15 +6,16 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:13:24 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/12/18 11:14:12 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/12/18 11:57:56 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+#include "ft_ping.h"
 
 t_ping	create_ping_struct(void)
 {
 	t_ping	p;
 
-	p.verbose = false;
+	p.verbose = 0;
 	p.ttl = 255;
 	return (p);
 }
