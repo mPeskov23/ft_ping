@@ -17,5 +17,6 @@ t_ping	create_ping_struct(void)
 
 	p.verbose = 0;
 	p.ttl = 255;
+	p.delay = 1;
 	return (p);
 }

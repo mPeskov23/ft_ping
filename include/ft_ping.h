@@ -33,6 +33,7 @@ typedef struct s_ping
 {
 	short	verbose;
 	uint8_t	ttl;
+	int	delay;
 	char	*raw_addr;
 }		t_ping;
 
